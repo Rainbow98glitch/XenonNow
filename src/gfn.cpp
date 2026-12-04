@@ -683,7 +683,7 @@ bool ResumeSession(const Tokens& t, const CloudSession& s, const std::string& cl
 		SessionRequestData(s.appId, s.width, s.height, s.fps ? s.fps : 30) + ",\"metaData\":null,\"adUpdates\":null}";
 	HttpResponse response;
 	std::string error;
-	if (!HttpRequest("PUT", s.base + "/v2/session/" + s.id + "?keyboardLayout=us&languageCode=en_US",
+	if (!HttpRequest("PUT", s.base + "/v2/session/" + s.id + "?keyboardLayout=us&languageCode=pl_PL",
 		CloudMatchHeaders(t, clientId), body, "application/json", response, error)) {
 		Log("Resume: the request failed: %s", error.c_str());
 		reason = error;
@@ -1611,7 +1611,7 @@ void GfnRun() {
 				Log("Session request: HTTP %d, asking again", response.status);
 				Sleep(attempt == 1 ? 250 : 750);
 			}
-			if (!HttpRequest("POST", base + "/v2/session?keyboardLayout=us&languageCode=en_US", headers,
+			if (!HttpRequest("POST", base + "/v2/session?keyboardLayout=us&languageCode=pl_PL", headers,
 				SessionBody(appId, streamWidth, streamHeight, settings.fps), "application/json", response, error)) {
 				Log("Session request failed: %s", error.c_str());
 				return UiSetStatus("The session request failed, see the log. Press A for the game list.");
