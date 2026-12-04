@@ -349,7 +349,7 @@ bool CatalogFetch(const std::string& jwt, const std::string& vpcId, bool ownedOn
 		_snprintf(numbers, sizeof(numbers), "%d", smallPages ? SMALL_PAGE : PAGE_SIZE);
 		numbers[sizeof(numbers) - 1] = 0;
 		std::string body = std::string("{\"query\":") + JsonQuote(Query()) + ",\"variables\":{\"vpcId\":" + JsonQuote(vpcId) +
-			",\"locale\":\"en_US\",\"sortString\":\"" + std::string(SORT) + "\",\"fetchCount\":" + numbers +
+			",\"locale\":\"pl_PL\",\"sortString\":\"" + std::string(SORT) + "\",\"fetchCount\":" + numbers +
 			",\"cursor\":" + JsonQuote(cursor) + ",\"filters\":" + filters + "}}";
 		HttpResponse response;
 		if (!HttpRequest("POST", GRAPHQL, Headers(jwt, true), body, "application/json", response, error)) {
